@@ -1,0 +1,8 @@
+{
+  "name": "EasySlice AI",
+  "description": "An AI-powered video clipping and highlight detection tool that transforms long-form content into viral shorts.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
