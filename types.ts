@@ -37,6 +37,8 @@ export interface MonetizationPolicy {
   attributionId: string;
 }
 
+export type PlatformType = 'TIKTOK' | 'REELS' | 'SHORTS';
+
 export interface Clip {
   id: string;
   parentId: string;
@@ -46,7 +48,7 @@ export interface Clip {
   logic: string; // The "Why" - Explainability
   confidence: number;
   status: ClipStatus;
-  platform: 'TIKTOK' | 'REELS' | 'SHORTS';
+  targetPlatforms: PlatformType[];
 }
 
 export interface ContentAsset {

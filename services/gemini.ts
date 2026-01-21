@@ -26,6 +26,8 @@ export const detectSignals = async (
     
     CRITICAL: For every clip, you MUST provide a "logic" string explaining the signal detected (e.g., "High Emotional Peak detected at 00:45", "Contrarian hook identified in frame 4").
     
+    For each candidate, suggest one or more target platforms (TIKTOK, REELS, SHORTS) that best suit the content style and length.
+    
     Output 3-5 candidates between 15-59 seconds.
   `;
 
@@ -45,12 +47,15 @@ export const detectSignals = async (
               title: { type: Type.STRING },
               logic: { type: Type.STRING },
               confidence: { type: Type.NUMBER },
-              platform: { 
-                type: Type.STRING, 
-                enum: ["TIKTOK", "REELS", "SHORTS"] 
+              targetPlatforms: { 
+                type: Type.ARRAY, 
+                items: { 
+                  type: Type.STRING, 
+                  enum: ["TIKTOK", "REELS", "SHORTS"] 
+                } 
               }
             },
-            required: ["startTime", "endTime", "title", "logic", "confidence", "platform"]
+            required: ["startTime", "endTime", "title", "logic", "confidence", "targetPlatforms"]
           }
         }
       }
